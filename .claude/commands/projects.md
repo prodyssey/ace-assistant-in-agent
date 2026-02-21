@@ -18,7 +18,7 @@ View and manage your projects.
 
 ## Valid Statuses
 
-- `active` - Currently working on (limited)
+- `active` - Currently working on (limited per `ace.config.json`)
 - `next_up` - Ready to start when capacity
 - `incubating` - Needs more thinking
 - `someday_maybe` - Might do someday
@@ -31,6 +31,14 @@ Note: Projects can optionally be linked to a Goal. Use `/goals` to manage goals.
 ## Instructions for Claude
 
 Use the `ace` CLI for all database operations. The CLI can be invoked via `npx ace-assistant-cli` or directly as `ace` if globally installed.
+
+### Reading Limits
+
+Before displaying capacity, read `ace.config.json` from the repository root to get the configured limits:
+- `limits.activeProjects.Work` - max active projects for Work domain
+- `limits.activeProjects.Personal` - max active projects for Personal domain
+
+Use these values instead of hardcoded numbers when showing capacity (e.g., `Work: 1/5` if the limit is 5).
 
 ### Default View (Active Projects)
 

@@ -17,8 +17,21 @@ npx ace-assistant-cli <command>
 ## Key Concepts
 
 ### Domains & Capacity Limits
-- **Work**: 3 active projects max (soft limit)
-- **Personal**: 3 active projects max (soft limit)
+
+Active project limits per domain are configured in `ace.config.json` at the repository root:
+
+```json
+{
+  "limits": {
+    "activeProjects": {
+      "Work": 3,
+      "Personal": 3
+    }
+  }
+}
+```
+
+These are soft limits -- users can exceed them, but Claude should warn when at or over the limit. Adjust the numbers in `ace.config.json` to change the limits.
 
 ### Goals
 Goals are high-level objectives that multiple projects can contribute toward.
@@ -199,7 +212,7 @@ Use `ace projects review` and `ace goals review` to find items due for review.
 ## Tips for Claude
 
 1. **Always use `--json`** when fetching data to parse, then format nicely for the user
-2. **Respect capacity limits** - warn users when they're at 3/3 active projects
+2. **Respect capacity limits** - read limits from `ace.config.json` and warn users when at or over their configured limit
 3. **Projects are outcomes** - help users phrase them as "X is done" not "Do X"
 4. **Actions are verbs** - start with action words like "Call", "Review", "Send"
 5. **One Thing matters** - each active project should have a clear next action

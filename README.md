@@ -10,7 +10,7 @@ Ace is a personal productivity system that helps you:
 - **Organize** work into projects with clear outcomes
 - **Track** actions with contexts, due dates, and statuses
 - **Review** regularly to stay on top of commitments
-- **Focus** with capacity limits (3 active projects per domain)
+- **Focus** with configurable capacity limits per domain
 
 ## Prerequisites
 
@@ -147,6 +147,25 @@ ace orient --json       # JSON output for AI
 
 Add `--json` to any command for machine-readable output.
 
+## Configuration
+
+### Project Limits
+
+Edit `ace.config.json` in the repository root to configure active project limits per domain:
+
+```json
+{
+  "limits": {
+    "activeProjects": {
+      "Work": 3,
+      "Personal": 3
+    }
+  }
+}
+```
+
+Change the numbers to adjust how many active projects each domain allows. These are soft limits -- you can exceed them, but the slash commands will warn you when you're at or over the limit.
+
 ## Customization
 
 ### Adding Your Own Commands
@@ -173,7 +192,7 @@ cp -r .claude ~/my-other-project/
 - `completed` / `dropped`
 
 **Projects:**
-- `active` - Currently working on (max 3 per domain)
+- `active` - Currently working on (limit configured in `ace.config.json`)
 - `next_up` - Ready when capacity available
 - `incubating` - Needs more thinking
 - `someday_maybe` - Might do someday
@@ -190,7 +209,7 @@ Ace separates work and personal:
 - **Work** - Professional projects and tasks
 - **Personal** - Everything else
 
-Each domain has a soft limit of 3 active projects to maintain focus.
+Each domain has a configurable soft limit of active projects to maintain focus. The default is 3 per domain -- edit `ace.config.json` to change it.
 
 ### Contexts
 

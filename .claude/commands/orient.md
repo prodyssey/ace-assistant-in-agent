@@ -5,7 +5,7 @@ Quick start-of-day or on-demand orientation to help you focus on what matters mo
 ## What it shows
 
 1. **Active Goals** - Current high-level objectives you're working toward
-2. **Active Project Limits** - Are you within your 3/3 limits?
+2. **Active Project Limits** - Are you within your configured limits?
 3. **The One Things** - Most important next action for each active project
 4. **Due Today** - Actions with today's due date
 5. **Overdue** - Actions past their due date
@@ -19,7 +19,9 @@ Use the `ace` CLI for all database operations. The CLI can be invoked via `npx a
 
 When the user invokes /orient:
 
-1. **Get orientation data:**
+1. **Read project limits** from `ace.config.json` in the repository root. Use the `limits.activeProjects` values for each domain (e.g., `Work` and `Personal`).
+
+2. **Get orientation data:**
    ```bash
    ace orient --json
    ```
@@ -32,14 +34,16 @@ When the user invokes /orient:
    - `waiting` - Items being waited on
    - `inboxCount` - Number of inbox items
 
-2. **Get active goals:**
+   Use the limits from `ace.config.json` instead of any hardcoded values when displaying capacity.
+
+3. **Get active goals:**
    ```bash
    ace goals active --json
    ```
 
-3. **Format and display** the orientation dashboard nicely, showing goals first for context.
+4. **Format and display** the orientation dashboard nicely, showing goals first for context. Use the limits from `ace.config.json` in the capacity display (e.g., `Work: 1/5` if the Work limit is set to 5).
 
-4. **Recommend focus** based on:
+5. **Recommend focus** based on:
    - Active goals (context for projects)
    - Overdue items (highest priority)
    - Due today items
@@ -74,7 +78,7 @@ Work:
 Personal:
   - Improve physical health -> Exercise 3x weekly
 
-CAPACITY
+CAPACITY (limits from ace.config.json)
    Work:     1/3 active projects
    Personal: 2/3 active projects
 

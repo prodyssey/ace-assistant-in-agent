@@ -50,6 +50,8 @@ For each active project:
 
 ### Section 3: Next Up
 
+Read `ace.config.json` from the repository root to get the configured active project limits per domain.
+
 ```bash
 ace projects list --status next_up --json
 ace projects active --json  # for capacity check
@@ -57,7 +59,7 @@ ace projects active --json  # for capacity check
 
 For each Next Up project:
 - Ask: "Ready to activate this? [Yes / Not yet / Drop]"
-- If yes and under limit, promote to active:
+- If yes and under the configured limit for that domain, promote to active:
   ```bash
   ace projects update <id> --status active
   ```
@@ -167,8 +169,8 @@ Reviewed.
 
 SECTION 3/8: NEXT UP (156 projects)
 
-Work: 1/3 active (capacity available)
-Personal: 0/3 active (capacity available)
+Work: 1/3 active (capacity available)      ← denominator from ace.config.json
+Personal: 0/3 active (capacity available)  ← denominator from ace.config.json
 
 Top candidates:
 1. Home automation for fireplace is explored (Home)
