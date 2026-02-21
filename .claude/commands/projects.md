@@ -34,11 +34,11 @@ Use the `ace` CLI for all database operations. The CLI can be invoked via `npx a
 
 ### Reading Limits
 
-Before displaying capacity, read `ace.config.json` from the repository root to get the configured limits:
-- `limits.activeProjects.Work` - max active projects for Work domain
-- `limits.activeProjects.Personal` - max active projects for Personal domain
+Before displaying capacity, read limits using this merge strategy:
+1. Read `ace.config.json` from the repository root (shared defaults)
+2. If `ace.config.local.json` exists (per-user overrides, gitignored), merge its values on top
 
-Use these values instead of hardcoded numbers when showing capacity (e.g., `Work: 1/5` if the limit is 5).
+Use the merged `limits.activeProjects.Work` and `limits.activeProjects.Personal` values instead of hardcoded numbers when showing capacity (e.g., `Work: 1/5` if the user's limit is 5).
 
 ### Default View (Active Projects)
 

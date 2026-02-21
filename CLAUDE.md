@@ -31,7 +31,14 @@ Active project limits per domain are configured in `ace.config.json` at the repo
 }
 ```
 
-These are soft limits -- users can exceed them, but Claude should warn when at or over the limit. Adjust the numbers in `ace.config.json` to change the limits.
+Individual users can override these defaults by creating an `ace.config.local.json` file (gitignored) with the same structure. Only the fields present in the local file are overridden -- omitted fields fall back to `ace.config.json`.
+
+When reading limits, Claude should:
+1. Read `ace.config.json` for defaults
+2. If `ace.config.local.json` exists, merge it on top (local values win)
+3. Use the merged result
+
+These are soft limits -- users can exceed them, but Claude should warn when at or over the limit.
 
 ### Goals
 Goals are high-level objectives that multiple projects can contribute toward.
@@ -212,7 +219,7 @@ Use `ace projects review` and `ace goals review` to find items due for review.
 ## Tips for Claude
 
 1. **Always use `--json`** when fetching data to parse, then format nicely for the user
-2. **Respect capacity limits** - read limits from `ace.config.json` and warn users when at or over their configured limit
+2. **Respect capacity limits** - read limits from `ace.config.local.json` (if it exists) merged over `ace.config.json`, and warn users when at or over their configured limit
 3. **Projects are outcomes** - help users phrase them as "X is done" not "Do X"
 4. **Actions are verbs** - start with action words like "Call", "Review", "Send"
 5. **One Thing matters** - each active project should have a clear next action

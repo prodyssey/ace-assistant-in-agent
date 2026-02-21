@@ -50,7 +50,7 @@ For each active project:
 
 ### Section 3: Next Up
 
-Read `ace.config.json` from the repository root to get the configured active project limits per domain.
+Read `ace.config.json` (defaults) and merge with `ace.config.local.json` (per-user overrides, if it exists) to get the configured active project limits per domain.
 
 ```bash
 ace projects list --status next_up --json

@@ -19,7 +19,7 @@ Use the `ace` CLI for all database operations. The CLI can be invoked via `npx a
 
 When the user invokes /orient:
 
-1. **Read project limits** from `ace.config.json` in the repository root. Use the `limits.activeProjects` values for each domain (e.g., `Work` and `Personal`).
+1. **Read project limits** from `ace.config.json` in the repository root, then check for `ace.config.local.json` (per-user overrides, gitignored). Merge local values on top of defaults. Use the resulting `limits.activeProjects` values for each domain.
 
 2. **Get orientation data:**
    ```bash
@@ -34,14 +34,14 @@ When the user invokes /orient:
    - `waiting` - Items being waited on
    - `inboxCount` - Number of inbox items
 
-   Use the limits from `ace.config.json` instead of any hardcoded values when displaying capacity.
+   Use the merged limits (local over default) instead of any hardcoded values when displaying capacity.
 
 3. **Get active goals:**
    ```bash
    ace goals active --json
    ```
 
-4. **Format and display** the orientation dashboard nicely, showing goals first for context. Use the limits from `ace.config.json` in the capacity display (e.g., `Work: 1/5` if the Work limit is set to 5).
+4. **Format and display** the orientation dashboard nicely, showing goals first for context. Use the merged limits in the capacity display (e.g., `Work: 1/5` if the user's limit is set to 5).
 
 5. **Recommend focus** based on:
    - Active goals (context for projects)

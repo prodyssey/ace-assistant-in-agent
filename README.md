@@ -151,7 +151,7 @@ Add `--json` to any command for machine-readable output.
 
 ### Project Limits
 
-Edit `ace.config.json` in the repository root to configure active project limits per domain:
+`ace.config.json` in the repository root sets the shared default limits:
 
 ```json
 {
@@ -164,7 +164,23 @@ Edit `ace.config.json` in the repository root to configure active project limits
 }
 ```
 
-Change the numbers to adjust how many active projects each domain allows. These are soft limits -- you can exceed them, but the slash commands will warn you when you're at or over the limit.
+#### Per-User Overrides
+
+To set your own limits without affecting other users, create `ace.config.local.json` (gitignored) with the values you want to override:
+
+```json
+{
+  "limits": {
+    "activeProjects": {
+      "Work": 5
+    }
+  }
+}
+```
+
+Local values are merged on top of the defaults -- only the fields you specify are overridden. In the example above, `Work` becomes 5 while `Personal` stays at the default 3.
+
+These are soft limits -- you can exceed them, but the slash commands will warn you when you're at or over the limit.
 
 ## Customization
 
